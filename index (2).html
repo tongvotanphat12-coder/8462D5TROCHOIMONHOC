@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Este Alchemist: Công Thức Phù Thủy - Game Hóa Học 12</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+        .alchemy-glow {
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
+        }
+        .alchemy-glow-success {
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+        }
+        .liquid-wave {
+            animation: wave 4s ease-in-out infinite;
+        }
+        @keyframes wave {
+            0%, 100% { transform: translateY(0) scaleY(1); }
+            50% { transform: translateY(-5px) scaleY(1.05); }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- Navbar -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50 px-4 py-3">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-500 text-slate-950 p-2.5 rounded-xl font-bold text-xl flex items-center justify-center shadow-lg shadow-amber-500/20">
+                    <i class="fa-solid fa-flask-vial"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">ESTE ALCHEMIST</h1>
+                    <p class="text-xs text-slate-400 font-medium">Chinh Phục Hóa Học Lớp 12 v2.0</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <button onclick="openTutorial()" class="text-slate-400 hover:text-white transition-colors text-sm font-medium flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-slate-800">
+                    <i class="fa-solid fa-circle-question text-amber-400"></i> Hướng dẫn
+                </button>
+                <div class="h-6 w-px bg-slate-800"></div>
+                <div class="bg-slate-800/80 border border-slate-700 px-4 py-1.5 rounded-xl flex items-center gap-2">
+                    <span class="text-xs text-slate-400 font-medium">Điểm số:</span>
+                    <span id="global-score" class="font-bold text-emerald-400 code-font text-lg">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto w-full p-4 grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto">
+        
+        <!-- Cột Trái: Nhiệm vụ & Bàn Thí Nghiệm (8 Cols) -->
+        <div class="lg:col-span-8 flex flex-col gap-6">
+            
+            <!-- Thẻ Nhiệm vụ / Khách hàng -->
+            <div class="bg-gradient-to-br from-slate-900 to-slate-950 rounded-2xl p-6 border border-slate-800 relative overflow-hidden shadow-xl">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="bg-amber-500/10 text-amber-400 text-xs px-2.5 py-1 rounded-full font-bold tracking-wider uppercase">Đơn đặt hàng #<span id="quest-number">1</span></span>
+                    <span class="bg-slate-800 text-slate-400 text-xs px-2.5 py-1 rounded-full font-medium" id="quest-difficulty">Độ khó: Dễ</span>
+                </div>
+
+                <div class="flex gap-4 items-start">
+                    <div class="bg-slate-800 p-3 rounded-xl border border-slate-700 shrink-0 text-amber-400">
+                        <i class="fa-solid fa-scroll text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-slate-400 text-sm font-semibold uppercase tracking-wide">Yêu cầu từ Hội Giả Kim:</h3>
+                        <p id="quest-description" class="text-lg md:text-xl font-medium text-slate-100 mt-1 leading-relaxed">
+                            "Ta cần một lọ este có mùi chuối chín (Isoamyl axetat) làm hương liệu bánh ngọt!"
+                        </p>
+                        <div class="mt-3 flex flex-wrap gap-2">
+                            <span id="quest-reward" class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-md font-semibold">
+                                <i class="fa-solid fa-circle-dollar-to-slot mr-1"></i> +10 Điểm
+                            </span>
+                            <button onclick="speakFormula()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 px-2.5 py-1 rounded-md font-semibold flex items-center gap-1 transition">
+                                <i class="fa-solid fa-volume-high text-amber-500"></i> Nghe đọc tên
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bàn Thí Nghiệm Phản Ứng -->
+            <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 flex flex-col items-center justify-center relative shadow-xl alchemy-glow" id="lab-table">
+                <!-- Nền lưới khoa học -->
+                <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-30 pointer-events-none"></div>
+
+                <div class="z-10 w-full flex flex-col items-center">
+                    <span class="text-xs text-slate-500 uppercase tracking-widest font-bold mb-6 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span>
+                        BÀN CHẾ TẠO ESTE HÓA
+                    </span>
+
+                    <!-- Thiết bị phản ứng vẽ bằng SVG -->
+                    <div class="flex items-center justify-center gap-4 md:gap-8 mb-6 w-full max-w-md">
+                        <!-- Bình chứa Acid -->
+                        <div class="flex flex-col items-center gap-3">
+                            <div onclick="clearSlot('acid')" id="slot-acid" class="group relative w-24 h-24 md:w-28 md:h-28 rounded-2xl border-2 border-dashed border-slate-700 hover:border-red-500/50 flex flex-col items-center justify-center cursor-pointer transition-all duration-300 bg-slate-950/50 hover:bg-slate-900/50">
+                                <div id="acid-flask-art" class="hidden absolute inset-0 flex items-center justify-center p-3 opacity-25">
+                                    <svg class="w-full h-full text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M9 3h6M10 3v6l-4 8a2 2 0 001.8 2.8h12.4A2 2 0 0020 17l-4-8V3" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <span class="text-xs font-bold text-slate-500 group-hover:text-red-400 transition-colors z-10" id="slot-acid-label">+ GỐC AXIT</span>
+                                <span class="text-base font-bold text-red-400 code-font mt-1 z-10" id="slot-acid-val"></span>
+                                <span class="text-[10px] text-slate-400 mt-0.5 z-10" id="slot-acid-name"></span>
+                                <button class="absolute top-1 right-1 opacity-0 group-hover:opacity-100 text-slate-500 hover:text-red-400 transition-opacity text-xs"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                            <span class="text-xs text-red-400/80 font-bold tracking-wider">R- (Axit)</span>
+                        </div>
+
+                        <!-- Cầu liên kết Este -COO- -->
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 font-bold code-font text-xs md:text-sm shadow-inner shadow-amber-500/5">
+                                -COO-
+                            </div>
+                            <div class="h-0.5 w-8 bg-gradient-to-r from-red-500/40 to-blue-500/40 mt-1"></div>
+                        </div>
+
+                        <!-- Bình chứa Alcohol -->
+                        <div class="flex flex-col items-center gap-3">
+                            <div onclick="clearSlot('alcohol')" id="slot-alcohol" class="group relative w-24 h-24 md:w-28 md:h-28 rounded-2xl border-2 border-dashed border-slate-700 hover:border-blue-500/50 flex flex-col items-center justify-center cursor-pointer transition-all duration-300 bg-slate-950/50 hover:bg-slate-900/50">
+                                <div id="alcohol-flask-art" class="hidden absolute inset-0 flex items-center justify-center p-3 opacity-25">
+                                    <svg class="w-full h-full text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M9 3h6M10 3v6l-4 8a2 2 0 001.8 2.8h12.4A2 2 0 0020 17l-4-8V3" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <span class="text-xs font-bold text-slate-500 group-hover:text-blue-400 transition-colors z-10" id="slot-alcohol-label">+ GỐC RƯỢU</span>
+                                <span class="text-base font-bold text-blue-400 code-font mt-1 z-10" id="slot-alcohol-val"></span>
+                                <span class="text-[10px] text-slate-400 mt-0.5 z-10" id="slot-alcohol-name"></span>
+                                <button class="absolute top-1 right-1 opacity-0 group-hover:opacity-100 text-slate-500 hover:text-blue-400 transition-opacity text-xs"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                            <span class="text-xs text-blue-400/80 font-bold tracking-wider">-R' (Rượu)</span>
+                        </div>
+                    </div>
+
+                    <!-- Hiển thị công thức trực quan -->
+                    <div class="bg-slate-950/80 border border-slate-800 px-6 py-2.5 rounded-full min-w-[280px] text-center mb-6">
+                        <span class="text-xs text-slate-500 block mb-0.5 font-semibold">Công thức cấu tạo tạo thành:</span>
+                        <span id="formula-preview" class="code-font text-lg md:text-xl font-bold text-slate-400">Chưa thiết lập</span>
+                    </div>
+
+                    <!-- Các nút kích hoạt phản ứng -->
+                    <div class="grid grid-cols-2 gap-4 w-full max-w-md">
+                        <button onclick="triggerReaction('ester')" class="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 font-bold py-3 px-4 rounded-xl shadow-lg shadow-amber-500/10 flex items-center justify-center gap-2 transition duration-200 active:scale-95 text-sm md:text-base">
+                            <i class="fa-solid fa-fire-burner"></i> ESTE HÓA H⁺, t⁰
+                        </button>
+                        <button onclick="triggerReaction('saponify')" class="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-slate-950 font-bold py-3 px-4 rounded-xl shadow-lg shadow-cyan-500/10 flex items-center justify-center gap-2 transition duration-200 active:scale-95 text-sm md:text-base">
+                            <i class="fa-solid fa-soap"></i> XÀ PHÒNG HÓA NaOH, t⁰
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cột Phải: Kho Nguyên Liệu & Bài Học (4 Cols) -->
+        <div class="lg:col-span-4 flex flex-col gap-6">
+            
+            <!-- Bộ lọc & Thư mục nguyên liệu -->
+            <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 shadow-xl flex-1 flex flex-col h-full min-h-[400px]">
+                <h3 class="font-bold text-lg text-slate-200 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-box-archive text-amber-400"></i> Kho Nguyên Liệu
+                </h3>
+                
+                <!-- Tab chuyển đổi Axit/Rượu -->
+                <div class="flex bg-slate-950 p-1 rounded-xl mb-4 border border-slate-800">
+                    <button id="tab-acid" onclick="switchTab('acid')" class="flex-1 py-2 text-sm font-semibold rounded-lg transition-all bg-amber-500 text-slate-950 shadow">
+                        Axit (R-)
+                    </button>
+                    <button id="tab-alcohol" onclick="switchTab('alcohol')" class="flex-1 py-2 text-sm font-semibold text-slate-400 hover:text-white rounded-lg transition-all">
+                        Rượu (-R')
+                    </button>
+                </div>
+
+                <!-- Tìm kiếm nhanh -->
+                <div class="relative mb-4">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                    <input type="text" id="search-input" oninput="filterIngredients()" placeholder="Tìm kiếm gốc hoặc tên..." class="w-full bg-slate-950 border border-slate-800 focus:border-amber-500/50 outline-none rounded-xl py-2 pl-9 pr-4 text-xs font-medium placeholder-slate-600 transition text-slate-200">
+                </div>
+
+                <!-- Danh sách nguyên liệu hiển thị -->
+                <div class="flex-1 overflow-y-auto max-h-[300px] lg:max-h-[380px] pr-1" id="ingredients-list">
+                    <!-- Danh sách gốc axit hoặc rượu sẽ được chèn động ở đây -->
+                </div>
+            </div>
+            
+            <!-- Hộp gợi ý lý thuyết nhanh -->
+            <div class="bg-slate-900/60 rounded-2xl p-4 border border-slate-800/80 flex items-center gap-3">
+                <div class="bg-cyan-500/10 text-cyan-400 p-2.5 rounded-lg border border-cyan-500/20 text-xs shrink-0">
+                    <i class="fa-solid fa-lightbulb text-lg"></i>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wide">Mẹo Giả Kim</h4>
+                    <p class="text-xs text-slate-300 mt-0.5 leading-relaxed" id="tip-content">
+                        Gốc Vinyl (-CH=CH₂) khi thủy phân trong môi trường axit sẽ tạo ra Anđehit chứ không tạo ra Rượu không bền.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 bg-slate-950 py-4 px-4 text-center">
+        <p class="text-xs text-slate-500 font-medium">
+            Thiết kế bởi một Kỹ Sư Web 10 năm kinh nghiệm dành tặng các sĩ tử 2k8 thi THPT Quốc Gia.
+        </p>
+    </footer>
+
+    <!-- MODAL 1: HƯỚNG DẪN CHƠI (Tutorial) -->
+    <div id="modal-tutorial" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+            <button onclick="closeTutorial()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <h3 class="font-bold text-xl text-amber-400 flex items-center gap-2 mb-4">
+                <i class="fa-solid fa-circle-question"></i> Hướng dẫn Thí nghiệm
+            </h3>
+            <div class="space-y-4 text-slate-300 text-sm leading-relaxed">
+                <p>Chào mừng nhà giả kim trẻ tuổi! Để hoàn thành các đơn đặt hàng hóa học lớp 12, hãy làm theo các bước:</p>
+                <div class="flex items-start gap-3">
+                    <div class="bg-amber-500/10 text-amber-400 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</div>
+                    <p>Đọc kỹ yêu cầu đề bài ở khung <strong>Yêu cầu từ Hội Giả Kim</strong> để tìm mùi hương hoặc tên este chính xác.</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <div class="bg-amber-500/10 text-amber-400 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</div>
+                    <p>Chọn các gốc thích hợp từ <strong>Kho Nguyên Liệu</strong> bên phải. Bạn có thể lọc theo Tab Axit (R-) hoặc Rượu (-R').</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <div class="bg-amber-500/10 text-amber-400 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</div>
+                    <p>Nhấp vào nút <strong>ESTE HÓA H⁺, t⁰</strong> nếu là phản ứng điều chế thông thường, hoặc <strong>XÀ PHÒNG HÓA NaOH</strong> nếu yêu cầu từ thủy phân.</p>
+                </div>
+                <p class="text-xs text-amber-400/80 italic mt-2 bg-amber-500/5 p-2 rounded border border-amber-500/10">Chú ý: Đọc tên Este theo quy tắc: Tên gốc R rượu + tên gốc R axit đuôi "-at" (Ví dụ: Benzyl axetat).</p>
+            </div>
+            <button onclick="closeTutorial()" class="w-full bg-slate-800 hover:bg-slate-700 font-bold py-2.5 rounded-xl mt-6 transition text-slate-200">Đã Hiểu, Bắt Đầu Thí Nghiệm!</button>
+        </div>
+    </div>
+
+    <!-- MODAL 2: THÔNG BÁO PHẢN ỨNG THÀNH CÔNG / THẤT BẠI -->
+    <div id="modal-result" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 text-center shadow-2xl relative overflow-hidden">
+            <!-- Hiệu ứng nổ nền màu -->
+            <div id="result-glow" class="absolute -top-12 -left-12 w-48 h-48 rounded-full opacity-10 blur-3xl pointer-events-none"></div>
+
+            <div id="result-icon-box" class="w-20 h-20 rounded-2xl flex items-center justify-center text-4xl mx-auto mb-4 border shadow-lg">
+                <i id="result-icon" class="fa-solid"></i>
+            </div>
+
+            <h3 id="result-title" class="font-bold text-2xl mb-2">Thành Công!</h3>
+            <p id="result-message" class="text-slate-400 text-sm leading-relaxed mb-6">Bạn đã ghép thành công.</p>
+            
+            <div id="result-extra-info" class="hidden bg-slate-950 p-4 rounded-xl border border-slate-800 mb-6 text-left">
+                <h4 class="text-xs font-bold uppercase text-amber-500 mb-1.5 tracking-wider"><i class="fa-solid fa-microscope"></i> Kiến thức bổ sung:</h4>
+                <p id="result-lesson-text" class="text-xs text-slate-300 leading-relaxed"></p>
+            </div>
+
+            <button id="btn-next-quest" onclick="closeResultModal()" class="w-full py-3 px-4 font-bold rounded-xl transition shadow-lg text-sm md:text-base">
+                Tiếp tục nhiệm vụ tiếp theo
+            </button>
+        </div>
+    </div>
+
+    <!-- Audio Effects (Sử dụng Web Audio API để không phụ thuộc tệp ngoài) -->
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playBeep(freq, type, duration) {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type || 'sine';
+                osc.frequency.value = freq || 440;
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch(e) {
+                console.log("Audio play blocked by browser policy");
+            }
+        }
+
+        function playSuccessSound() {
+            playBeep(523.25, 'sine', 0.2); // C5
+            setTimeout(() => playBeep(659.25, 'sine', 0.2), 100); // E5
+            setTimeout(() => playBeep(783.99, 'sine', 0.4), 200); // G5
+        }
+
+        function playFailSound() {
+            playBeep(220, 'sawtooth', 0.3); // A3
+            setTimeout(() => playBeep(180, 'sawtooth', 0.4), 150);
+        }
+
+        function playSelectSound() {
+            playBeep(880, 'sine', 0.05); // A5
+        }
+    </script>
+
+    <!-- Game Database & Logic -->
+    <script>
+        // Cơ sở dữ liệu hóa học Este 12 cực kỳ chi tiết
+        const chemicalDb = {
+            acids: [
+                { id: "HCOO", name: "Gốc Fomat (H-)", formula: "H", desc: "Axit fomat đơn giản nhất" },
+                { id: "CH3COO", name: "Gốc Axetat (CH₃-)", formula: "CH₃", desc: "Axit tạo vị chua của giấm ăn" },
+                { id: "C2H5COO", name: "Gốc Propionat (C₂H₅-)", formula: "C₂H₅", desc: "Axit propionic" },
+                { id: "C3H7COO", name: "Gốc Butirat (CH₃CH₂CH₂-)", formula: "C₃H₇", desc: "Axit butiric trong bơ ôi" },
+                { id: "CH2=CHCOO", name: "Gốc Acrylat (CH₂=CH-)", formula: "CH₂=CH", desc: "Có chứa liên kết đôi không no" },
+                { id: "CH2=C(CH3)COO", name: "Gốc Metacrylat (CH₂=C(CH₃)-)", formula: "CH₂=C(CH₃)", desc: "Monomer tạo thủy tinh hữu cơ" },
+                { id: "C6H5COO", name: "Gốc Benzoat (C₆H₅-)", formula: "C₆H₅", desc: "Axit benzoic có vòng thơm" }
+            ],
+            alcohols: [
+                { id: "CH3", name: "Metyl (-CH₃)", formula: "CH₃", desc: "Xuất phát từ methanol độc tính cao" },
+                { id: "C2H5", name: "Etyl (-C₂H₅)", formula: "C₂H₅", desc: "Cồn y tế quen thuộc" },
+                { id: "C5H11", name: "Isoamyl (-CH₂-CH₂-CH(CH₃)₂)", formula: "C₅H₁₁", desc: "Rượu có chuỗi nhánh dài" },
+                { id: "CH=CH2", name: "Vinyl (-CH=CH₂)", formula: "CH=CH₂", desc: "Không no, rượu tương ứng kém bền" },
+                { id: "CH2C6H5", name: "Benzyl (-CH₂-C₆H₅)", formula: "CH₂-C₆H₅", desc: "Nhóm thế gốc thơm Benzyl" },
+                { id: "C6H5", name: "Phenyl (-C₆H₅)", formula: "C₆H₅", desc: "Vòng benzen gắn trực tiếp oxy" }
+            ],
+            quests: [
+                {
+                    id: 1,
+                    type: "ester",
+                    title: "Dầu Chuối Thần Kỳ",
+                    difficulty: "Dễ",
+                    targetAcid: "CH3COO",
+                    targetAlcohol: "C5H11",
+                    hint: "Ta cần một lọ este có mùi chuối chín (Isoamyl axetat) để làm hương liệu thực phẩm cho món chè chuối này!",
+                    reward: 10,
+                    lesson: "Isoamyl axetat (CH₃COOCH₂CH₂CH(CH₃)₂) có mùi chuối chín đặc trưng, được điều chế bằng phản ứng este hóa giữa axit axetic và ancol isoamylic với xúc tác H₂SO₄ đặc nóng.",
+                    speechName: "I sô a min A xê tát"
+                },
+                {
+                    id: 2,
+                    type: "ester",
+                    title: "Hương Hoa Nhài Quyến Rũ",
+                    difficulty: "Trung bình",
+                    targetAcid: "CH3COO",
+                    targetAlcohol: "CH2C6H5",
+                    hint: "Hội chợ mỹ phẩm hoàng gia yêu cầu một lượng lớn hương hoa nhài tự nhiên (Benzyl axetat). Hãy điều chế giúp ta!",
+                    reward: 15,
+                    lesson: "Benzyl axetat (CH₃COOCH₂C₆H₅) là một este có mùi thơm ngọt ngào của hoa nhài, được sử dụng rộng rãi trong ngành công nghiệp nước hoa và hóa mỹ phẩm.",
+                    speechName: "Ben zin A xê tát"
+                },
+                {
+                    id: 3,
+                    type: "ester",
+                    title: "Dung Môi Tẩy Sơn",
+                    difficulty: "Dễ",
+                    targetAcid: "CH3COO",
+                    targetAlcohol: "C2H5",
+                    hint: "Một xưởng sơn cần este làm dung môi hữu cơ không độc hại như benzene. Hãy tạo ra Etyl axetat có sẵn mùi hoa quả nhẹ.",
+                    reward: 10,
+                    lesson: "Etyl axetat (CH₃COOC₂H₅) là dung môi phổ biến nhất trong phòng thí nghiệm và công nghiệp để chiết xuất chất hữu cơ hoặc tẩy sơn móng tay.",
+                    speechName: "Ê tin A xê tát"
+                },
+                {
+                    id: 4,
+                    type: "saponify",
+                    title: "Xà Phòng Hóa Đặc Biệt",
+                    difficulty: "Khó",
+                    targetAcid: "CH2=C(CH3)COO",
+                    targetAlcohol: "CH3",
+                    hint: "Lần này hãy thực hiện phản ứng thủy phân este Metyl metacrylat trong môi trường kiềm NaOH dư để thu được muối Natri metacrylat.",
+                    reward: 20,
+                    lesson: "Thủy phân Metyl metacrylat (CH₂=C(CH₃)COOCH₃) bằng dung dịch NaOH thu được Natri metacrylat và Ancol metylic (CH₃OH). Tránh nhầm lẫn với monomer chế tạo thủy tinh hữu cơ Plexiglas.",
+                    speechName: "Mê tin mê ta cri lát"
+                },
+                {
+                    id: 5,
+                    type: "ester",
+                    title: "Hương Dứa Nhiệt Đới",
+                    difficulty: "Trung bình",
+                    targetAcid: "C2H5COO",
+                    targetAlcohol: "CH3",
+                    hint: "Mùa hè nóng nực, các nhà giả kim cần pha chế đồ uống vị dứa. Bạn có thể chế tạo Metyl propionat mang hương thơm thanh ngọt của dứa chín?",
+                    reward: 15,
+                    lesson: "Metyl propionat (C₂H₅COOCH₃) đóng vai trò là hương liệu tạo cảm giác thơm ngọt mát như quả dứa tươi trong công nghệ thực phẩm đồ uống.",
+                    speechName: "Mê tin Prô pi ô nát"
+                },
+                {
+                    id: 6,
+                    type: "saponify",
+                    title: "Bài Toán Thủy Phân Vinyl",
+                    difficulty: "Cực khó",
+                    targetAcid: "CH3COO",
+                    targetAlcohol: "CH=CH2",
+                    hint: "Cần xà phòng hóa hoàn toàn este Vinyl axetat bằng NaOH dư. Hãy tổng hợp đúng este này trước để mang đi phản ứng!",
+                    reward: 25,
+                    lesson: " Vinyl axetat (CH₃COOCH=CH₂) khi bị thủy phân trong môi trường kiềm tạo ra muối CH₃COONa và Anđehit axetic (CH₃CHO) do ancol vinylic không bền bị chuyển vị ngay lập tức.",
+                    speechName: "Vi nin A xê tát"
+                },
+                {
+                    id: 7,
+                    type: "saponify",
+                    title: "Phản Ứng Với Este Phenyl",
+                    difficulty: "Cực khó",
+                    targetAcid: "CH3COO",
+                    targetAlcohol: "C6H5",
+                    hint: "Hội đồng khảo thí muốn thách thức bạn: Hãy tạo Phenyl axetat để tiến hành thủy phân trong kiềm NaOH nóng.",
+                    reward: 25,
+                    lesson: "Phenyl axetat (CH₃COOC₆H₅) là một este đặc biệt của phenol. Thủy phân este của phenol với NaOH dư cần tỉ lệ mol 1:2 để tạo ra 2 muối (CH₃COONa + C₆H₅ONa) và nước thay vì rượu thông thường.",
+                    speechName: "Phê nin A xê tát"
+                }
+            ],
+            tips: [
+                "Este có phân tử khối thấp và trung bình thường có mùi thơm hoa quả rất dễ chịu.",
+                "Để phản ứng este hóa đạt hiệu suất cao, người ta dùng H₂SO₄ đặc làm xúc tác và hút nước sinh ra.",
+                "Este không tan trong nước và nhẹ hơn nước nên khi kết thúc phản ứng este hóa thường có hiện tượng tách lớp rõ rệt.",
+                "Các este có gốc Vinyl (-CH=CH₂) khi thủy phân luôn tạo ra Anđehit thay vì Rượu do nhóm -OH đính trực tiếp vào carbon không no.",
+                "Este của phenol phản ứng với dung dịch kiềm theo tỷ lệ mol 1:2 tạo thành hai muối và nước."
+            ]
+        };
+
+        // Trạng thái của game hiện tại
+        let currentQuestIndex = 0;
+        let score = 0;
+        let selectedAcid = null;
+        let selectedAlcohol = null;
+        let activeTab = 'acid';
+
+        // Khởi động Game
+        window.onload = function() {
+            loadQuest(0);
+            switchTab('acid');
+            setRandomTip();
+            // Đọc điểm từ bộ nhớ ảo nếu có
+            document.getElementById('global-score').innerText = score;
+        };
+
+        // Nạp nhiệm vụ
+        function loadQuest(index) {
+            currentQuestIndex = index;
+            const quest = chemicalDb.quests[index];
+            
+            document.getElementById('quest-number').innerText = index + 1;
+            document.getElementById('quest-difficulty').innerText = "Độ khó: " + quest.difficulty;
+            document.getElementById('quest-description').innerText = `"${quest.hint}"`;
+            document.getElementById('quest-reward').innerHTML = `<i class="fa-solid fa-circle-dollar-to-slot mr-1"></i> +${quest.reward} Điểm`;
+            
+            // Đổi màu cấp độ khó
+            const diffSpan = document.getElementById('quest-difficulty');
+            if(quest.difficulty === "Dễ") {
+                diffSpan.className = "bg-emerald-950 text-emerald-400 text-xs px-2.5 py-1 rounded-full font-semibold";
+            } else if(quest.difficulty === "Trung bình") {
+                diffSpan.className = "bg-amber-950 text-amber-400 text-xs px-2.5 py-1 rounded-full font-semibold";
+            } else {
+                diffSpan.className = "bg-red-950/80 text-red-400 text-xs px-2.5 py-1 rounded-full font-semibold";
+            }
+
+            clearAllSlots();
+        }
+
+        // Đổi Tab chứa danh sách nguyên liệu
+        function switchTab(type) {
+            activeTab = type;
+            const tabAcid = document.getElementById('tab-acid');
+            const tabAlcohol = document.getElementById('tab-alcohol');
+
+            if(type === 'acid') {
+                tabAcid.className = "flex-1 py-2 text-sm font-semibold rounded-lg transition-all bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-md";
+                tabAlcohol.className = "flex-1 py-2 text-sm font-semibold text-slate-400 hover:text-white rounded-lg transition-all";
+            } else {
+                tabAlcohol.className = "flex-1 py-2 text-sm font-semibold rounded-lg transition-all bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-md";
+                tabAcid.className = "flex-1 py-2 text-sm font-semibold text-slate-400 hover:text-white rounded-lg transition-all";
+            }
+
+            renderIngredients();
+        }
+
+        // Render nguyên liệu ra giao diện tùy theo tab hoạt động và từ khóa tìm kiếm
+        function renderIngredients() {
+            const listContainer = document.getElementById('ingredients-list');
+            listContainer.innerHTML = '';
+            
+            const searchKeyword = document.getElementById('search-input').value.toLowerCase();
+            const dataset = activeTab === 'acid' ? chemicalDb.acids : chemicalDb.alcohols;
+
+            dataset.forEach(item => {
+                if(item.name.toLowerCase().includes(searchKeyword) || item.id.toLowerCase().includes(searchKeyword)) {
+                    const card = document.createElement('div');
+                    card.className = `group bg-slate-950/60 hover:bg-slate-800 border ${activeTab === 'acid' ? 'border-red-500/10 hover:border-red-500/30' : 'border-blue-500/10 hover:border-blue-500/30'} p-3 rounded-xl mb-2 flex justify-between items-center cursor-pointer transition duration-200`;
+                    card.onclick = () => selectIngredient(item, activeTab);
+
+                    card.innerHTML = `
+                        <div class="flex flex-col gap-0.5">
+                            <span class="text-xs font-bold ${activeTab === 'acid' ? 'text-red-400' : 'text-blue-400'}">${item.name}</span>
+                            <span class="text-[10px] text-slate-500 font-medium">${item.desc}</span>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-800 px-2 py-1 rounded text-xs code-font font-bold text-slate-300 group-hover:text-amber-400 transition-colors">
+                            ${item.formula}
+                        </div>
+                    `;
+                    listContainer.appendChild(card);
+                }
+            });
+
+            if(listContainer.innerHTML === '') {
+                listContainer.innerHTML = `
+                    <div class="text-center py-8 text-slate-600 text-xs font-semibold">
+                        <i class="fa-solid fa-flask-empty text-lg mb-2 block"></i> Không tìm thấy nguyên liệu phù hợp
+                    </div>
+                `;
+            }
+        }
+
+        // Lọc nguyên liệu theo ô input tìm kiếm
+        function filterIngredients() {
+            renderIngredients();
+        }
+
+        // Chọn nguyên liệu đưa vào bàn phản ứng
+        function selectIngredient(item, type) {
+            playSelectSound();
+            if(type === 'acid') {
+                selectedAcid = item;
+                const slotLabel = document.getElementById('slot-acid-label');
+                const slotVal = document.getElementById('slot-acid-val');
+                const slotName = document.getElementById('slot-acid-name');
+                const flaskArt = document.getElementById('acid-flask-art');
+
+                slotLabel.classList.add('hidden');
+                flaskArt.classList.remove('hidden');
+                slotVal.innerText = item.formula;
+                slotName.innerText = item.name.split(' (')[0];
+                
+                document.getElementById('slot-acid').className = "group relative w-24 h-24 md:w-28 md:h-28 rounded-2xl border-2 border-red-500/50 bg-red-500/5 flex flex-col items-center justify-center cursor-pointer transition-all duration-300";
+            } else {
+                selectedAlcohol = item;
+                const slotLabel = document.getElementById('slot-alcohol-label');
+                const slotVal = document.getElementById('slot-alcohol-val');
+                const slotName = document.getElementById('slot-alcohol-name');
+                const flaskArt = document.getElementById('alcohol-flask-art');
+
+                slotLabel.classList.add('hidden');
+                flaskArt.classList.remove('hidden');
+                slotVal.innerText = item.formula;
+                slotName.innerText = item.name.split(' (')[0];
+
+                document.getElementById('slot-alcohol').className = "group relative w-24 h-24 md:w-28 md:h-28 rounded-2xl border-2 border-blue-500/50 bg-blue-500/5 flex flex-col items-center justify-center cursor-pointer transition-all duration-300";
+            }
+            updateFormulaPreview();
+        }
+
+        // Xóa slot khi bấm x
+        function clearSlot(type) {
+            if(type === 'acid') {
+                selectedAcid = null;
+                document.getElementById('slot-acid-label').classList.remove('hidden');
+                document.getElementById('acid-flask-art').classList.add('hidden');
+                document.getElementById('slot-acid-val').innerText = "";
+                document.getElementById('slot-acid-name').innerText = "";
+                document.getElementById('slot-acid').className = "group relative w-24 h-24 md:w-28 md:h-28 rounded-2xl border-2 border-dashed border-slate-700 hover:border-red-500/50 flex flex-col items-center justify-center cursor-pointer transition-all duration-300 bg-slate-950/50 hover:bg-slate-900/50";
+            } else {
+                selectedAlcohol = null;
+                document.getElementById('slot-alcohol-label').classList.remove('hidden');
+                document.getElementById('alcohol-flask-art').classList.add('hidden');
+                document.getElementById('slot-alcohol-val').innerText = "";
+                document.getElementById('slot-alcohol-name').innerText = "";
+                document.getElementById('slot-alcohol').className = "group relative w-24 h-24 md:w-28 md:h-28 rounded-2xl border-2 border-dashed border-slate-700 hover:border-blue-500/50 flex flex-col items-center justify-center cursor-pointer transition-all duration-300 bg-slate-950/50 hover:bg-slate-900/50";
+            }
+            updateFormulaPreview();
+        }
+
+        function clearAllSlots() {
+            clearSlot('acid');
+            clearSlot('alcohol');
+        }
+
+        // Cập nhật chuỗi công thức xem trước
+        function updateFormulaPreview() {
+            const preview = document.getElementById('formula-preview');
+            if(selectedAcid || selectedAlcohol) {
+                let acidStr = selectedAcid ? selectedAcid.id : "R";
+                let alcoholStr = selectedAlcohol ? selectedAlcohol.id : "R'";
+                
+                // Chuẩn hóa hiển thị este dạng R-COO-R'
+                preview.innerText = `${acidStr}-${alcoholStr}`;
+                preview.className = "code-font text-lg md:text-xl font-bold text-amber-400";
+            } else {
+                preview.innerText = "Chưa thiết lập";
+                preview.className = "code-font text-lg md:text-xl font-bold text-slate-400";
+            }
+        }
+
+        // Thực hiện tương tác phản ứng (Este hóa hoặc xà phòng hóa)
+        function triggerReaction(reactionType) {
+            if(!selectedAcid || !selectedAlcohol) {
+                showReactionNotification(false, "Thiếu Nguyên Liệu!", "Để chế tạo hoặc phân tích sản phẩm, bạn bắt buộc phải đưa đầy đủ chất xúc tác Axit (R-) và Rượu (-R') lên bàn chế tạo.");
+                return;
+            }
+
+            const currentQuest = chemicalDb.quests[currentQuestIndex];
+
+            // 1. Kiểm tra loại phản ứng
+            if(reactionType !== currentQuest.type) {
+                playFailSound();
+                let reactionName = reactionType === 'ester' ? 'Este hóa (H⁺, t⁰)' : 'Xà phòng hóa (NaOH, t⁰)';
+                let expectedReaction = currentQuest.type === 'ester' ? 'Este hóa (H⁺, t⁰)' : 'Xà phòng hóa (NaOH, t⁰)';
+                showReactionNotification(false, "Sai Bản Chất Phản Ứng!", `Bạn vừa áp dụng phản ứng <strong>${reactionName}</strong>. Nhưng mục tiêu của đơn hàng này đòi hỏi phải dùng xúc tác của phản ứng <strong>${expectedReaction}</strong> để tạo đúng gốc chất mong đợi.`);
+                return;
+            }
+
+            // 2. Kiểm tra chất lượng thành phần
+            const isAcidCorrect = selectedAcid.id === currentQuest.targetAcid;
+            const isAlcoholCorrect = selectedAlcohol.id === currentQuest.targetAlcohol;
+
+            if (isAcidCorrect && isAlcoholCorrect) {
+                // Thành công
+                playSuccessSound();
+                score += currentQuest.reward;
+                document.getElementById('global-score').innerText = score;
+                
+                // Tạo hiệu ứng nổ nhẹ trên bàn chế tạo
+                const lab = document.getElementById('lab-table');
+                lab.classList.add('alchemy-glow-success');
+                setTimeout(() => lab.classList.remove('alchemy-glow-success'), 1500);
+
+                showReactionNotification(true, "Tuyệt Vời! Phản Ứng Thành Công", `Bạn đã tạo ra thành công chất phù hợp cho yêu cầu: <strong>${currentQuest.title}</strong>.`, currentQuest.lesson);
+            } else {
+                // Thất bại
+                playFailSound();
+                let errorMsg = "Sự kết hợp các chất gốc hữu cơ của bạn chưa chính xác. ";
+                if(!isAcidCorrect && isAlcoholCorrect) {
+                    errorMsg += `Gốc Rượu <strong>${selectedAlcohol.name}</strong> đúng rồi, nhưng gốc Axit chọn sai mất tiêu. Hãy suy nghĩ lại nhé!`;
+                } else if(isAcidCorrect && !isAlcoholCorrect) {
+                    errorMsg += `Gốc Axit <strong>${selectedAcid.name}</strong> chuẩn xác, nhưng gốc Rượu không khớp với mùi hương hoặc tính chất yêu cầu.`;
+                } else {
+                    errorMsg += "Cả gốc Axit và Rượu bạn chọn đều không khớp với sản phẩm yêu cầu.";
+                }
+                showReactionNotification(false, "Thử Nghiệm Thất Bại!", errorMsg);
+            }
+        }
+
+        // Hiển thị hộp thông tin kết quả
+        function showReactionNotification(isSuccess, title, message, lessonText = "") {
+            const modal = document.getElementById('modal-result');
+            const iconBox = document.getElementById('result-icon-box');
+            const icon = document.getElementById('result-icon');
+            const modalTitle = document.getElementById('result-title');
+            const modalMessage = document.getElementById('result-message');
+            const lessonBox = document.getElementById('result-extra-info');
+            const lessonContent = document.getElementById('result-lesson-text');
+            const nextBtn = document.getElementById('btn-next-quest');
+            const glow = document.getElementById('result-glow');
+
+            modal.classList.remove('hidden');
+
+            if(isSuccess) {
+                glow.className = "absolute -top-12 -left-12 w-48 h-48 rounded-full opacity-20 blur-3xl pointer-events-none bg-emerald-500";
+                iconBox.className = "w-20 h-20 rounded-2xl flex items-center justify-center text-4xl mx-auto mb-4 border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 shadow-emerald-500/10";
+                icon.className = "fa-solid fa-wand-magic-sparkles animate-bounce";
+                modalTitle.className = "font-bold text-2xl mb-2 text-emerald-400";
+                modalTitle.innerText = title;
+                modalMessage.innerHTML = message;
+                
+                if(lessonText) {
+                    lessonBox.classList.remove('hidden');
+                    lessonContent.innerHTML = lessonText;
+                } else {
+                    lessonBox.classList.add('hidden');
+                }
+
+                nextBtn.className = "w-full py-3 px-4 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-slate-950 font-bold rounded-xl transition shadow-lg shadow-emerald-500/10 text-sm md:text-base";
+                nextBtn.innerText = "Tiến Vào Đơn Hàng Tiếp Theo ➔";
+                nextBtn.onclick = function() {
+                    // Chuyển màn sau thành công
+                    currentQuestIndex = (currentQuestIndex + 1) % chemicalDb.quests.length;
+                    loadQuest(currentQuestIndex);
+                    closeResultModal();
+                    setRandomTip();
+                };
+            } else {
+                glow.className = "absolute -top-12 -left-12 w-48 h-48 rounded-full opacity-20 blur-3xl pointer-events-none bg-red-500";
+                iconBox.className = "w-20 h-20 rounded-2xl flex items-center justify-center text-4xl mx-auto mb-4 border border-red-500/30 bg-red-500/10 text-red-400 shadow-red-500/10";
+                icon.className = "fa-solid fa-triangle-exclamation";
+                modalTitle.className = "font-bold text-2xl mb-2 text-red-400";
+                modalTitle.innerText = title;
+                modalMessage.innerHTML = message;
+                lessonBox.classList.add('hidden');
+
+                nextBtn.className = "w-full py-3 px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl transition text-sm md:text-base";
+                nextBtn.innerText = "Quay Lại Bàn Nghiên Cứu";
+                nextBtn.onclick = closeResultModal;
+            }
+        }
+
+        function closeResultModal() {
+            document.getElementById('modal-result').classList.add('hidden');
+        }
+
+        // Quản lý Modal hướng dẫn
+        function openTutorial() {
+            document.getElementById('modal-tutorial').classList.remove('hidden');
+        }
+
+        function closeTutorial() {
+            document.getElementById('modal-tutorial').classList.add('hidden');
+        }
+
+        // Phát ngẫu nhiên lời khuyên hóa học lớp 12
+        function setRandomTip() {
+            const randomIndex = Math.floor(Math.random() * chemicalDb.tips.length);
+            document.getElementById('tip-content').innerText = chemicalDb.tips[randomIndex];
+        }
+
+        // Tính năng tiếp cận thông tin bằng âm thanh (Phát âm tên este tiếng Việt dễ thương)
+        function speakFormula() {
+            const currentQuest = chemicalDb.quests[currentQuestIndex];
+            const speechText = `Hợp chất yêu cầu là ${currentQuest.speechName}`;
+            
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(speechText);
+                utterance.lang = 'vi-VN';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Trình duyệt của bạn không hỗ trợ công nghệ đọc văn bản!");
+            }
+        }
+    </script>
+</body>
+</html>
